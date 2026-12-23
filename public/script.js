@@ -40,6 +40,12 @@ const FORM_CSS = `
   }
   .lq-btn:hover { opacity: 1; transform: translateY(-1px); }
   .lq-btn:focus-visible { outline: 3px solid #cad65f; outline-offset: 2px; }
+  .lq-consent {
+    padding: 14px 16px; gap: 12px; border-radius: 10px; background: rgba(255, 255, 255, .94);
+    color: #202020; font-size: 15px; letter-spacing: -.3px; cursor: pointer;
+  }
+  .lq-consent input { width: 20px; height: 20px; accent-color: #009dbb; }
+  .lq-consent a { color: #00708a; }
   .lq-message { border-radius: 10px; font-size: 16px; }
   @media (min-width: 1024px) {
     .lq-input, .lq-phone-box, .lq-btn { height: 66px; }
@@ -48,7 +54,6 @@ const FORM_CSS = `
 `;
 
 const container = document.querySelector("[data-linqer-form]");
-const consent = document.getElementById("consent");
 const statusEl = document.getElementById("form-status");
 let root = null;
 
@@ -92,7 +97,8 @@ function validate(event) {
     if (!normalized) return stop("Revisá tu WhatsApp: código de área y número, sin 0 ni 15.", phone);
     phone.value = normalized;
   }
-  if (!consent.checked) return stop("Tenés que aceptar el uso de tus datos personales.", consent);
+  const consent = root.querySelector("[data-consent]");
+  if (consent && !consent.checked) return stop("Tenés que aceptar para continuar.", consent);
   setStatus("", "");
 }
 
@@ -151,6 +157,10 @@ function setupForm() {
   setPhonePlaceholder();
   const trigger = root.querySelector(".lq-phone-trigger");
   if (trigger) trigger.setAttribute("aria-label", "Elegir país");
+
+  // A frase do aceite vem do CRM (é a que fica no registro); aqui só traduzimos o link.
+  const policy = root.querySelector(".lq-consent a");
+  if (policy) policy.textContent = "Política de privacidad";
 
   root.addEventListener("submit", validate, true);
   new MutationObserver(translateFeedback).observe(root, { childList: true, subtree: true });
