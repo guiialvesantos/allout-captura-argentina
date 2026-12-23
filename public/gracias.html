@@ -42,6 +42,13 @@
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1387065042504190');
   fbq('track', 'PageView');
+  // Lead: só para quem acabou de enviar o formulário, uma vez por cadastro
+  try {
+    if (sessionStorage.getItem('allout_lead')) {
+      sessionStorage.removeItem('allout_lead');
+      fbq('track', 'Lead');
+    }
+  } catch (e) {}
   </script>
   <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1387065042504190&ev=PageView&noscript=1"

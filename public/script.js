@@ -107,6 +107,8 @@ function translateFeedback() {
   if (success && !success.dataset.done) {
     success.dataset.done = "true";
     success.textContent = "¡Listo! Recibimos tus datos.";
+    // Avisa a gracias.html para disparar o evento Lead do Meta
+    try { sessionStorage.setItem("allout_lead", "1"); } catch (e) {}
     window.location.href = "gracias.html";
     return;
   }
