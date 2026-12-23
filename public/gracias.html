@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL OUT | Entrá al grupo VIP</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=ar3">
+</head>
+<body>
+
+<header class="hero hero--gracias" id="top">
+  <img src="assets/bg-mobile2.png" alt="" class="hero__bg hero__bg--mobile" aria-hidden="true">
+  <img src="assets/bg-desk3.png" alt="" class="hero__bg hero__bg--desktop" aria-hidden="true">
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <img src="assets/logo.svg" alt="ALL OUT" class="logo">
+
+    <h1 class="hero__title">¡Listo! Falta<br><span class="hero__title-highlight">un solo paso</span></h1>
+
+    <p class="hero__lead">Ya recibimos tus datos. Entrá al grupo de WhatsApp para ser parte de la Comunidad VIP de ALL OUT Argentina.</p>
+
+    <div class="gracias__action">
+      <a class="btn-cta" id="group-link"><span class="btn-cta__label">Entrar al grupo VIP</span></a>
+      <p class="gracias__note" id="group-note" role="status">Se abre en WhatsApp. Tocá "Unirse al grupo" y listo.</p>
+    </div>
+  </div>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1387065042504190');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1387065042504190&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</header>
+
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <img src="assets/logo.svg" alt="ALL OUT" class="logo logo--footer">
+
+    <nav class="footer__links">
+      <a href="politica-de-privacidad.html">Política de Privacidad</a>
+      <a href="politica-de-privacidad.html">Términos de Uso</a>
+    </nav>
+
+    <a href="index.html" class="back-to-top">
+      Volver al inicio
+    </a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  const link = document.getElementById("group-link");
+  if (WHATSAPP_GROUP_URL) {
+    link.href = WHATSAPP_GROUP_URL;
+  } else {
+    console.error("WHATSAPP_GROUP_URL não configurado em config.js");
+    link.hidden = true;
+    document.getElementById("group-note").textContent = "Te vamos a enviar el acceso al grupo por email y WhatsApp.";
+  }
+</script>
+</body>
+</html>
